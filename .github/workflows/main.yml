@@ -1,0 +1,28 @@
+name: CI/CD Pipeline
+
+# 觸發條件：當推送到 main 分支時
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest  # 使用 GitHub 的 Linux 虛擬機
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.9'
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+
+    - name: Run Tests (CI)
+      run: |
+        pytest
